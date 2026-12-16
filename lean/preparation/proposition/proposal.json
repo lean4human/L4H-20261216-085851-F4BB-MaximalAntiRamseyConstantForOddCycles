@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every fixed odd integer $\\ell\\ge 7$, is it true that",
+      "id": "odd-cycle-range",
+      "lean_fragment": "  ∀ k : ℕ, 3 ≤ k →\n    (fun n : ℕ ↦\n      (e809StrongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $C_\\ell$ 为长度为 $\\ell$ 的圈，记 $t_2(n)=\\lfloor n^2/4\\rfloor$ 为均衡完全二分 Turán 图的边数。对每个固定的奇数 $\\ell$，当 $n$ 足够大时，这也是 $C_\\ell$ 的 Turán 数。猜想取的是刚超过这一门槛的边数。",
+      "id": "exact-edge-threshold",
+      "lean_fragment": "(n ^ 2 / 4 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $H$ and integers $n,e$ with $0\\le e\\le\\binom{n}{2}$, let $\\chi_S(n,e,H)$ be the minimum number of colors in an edge-coloring of some simple graph $G$ with exactly $n$ vertices and exactly $e$ edges such that every copy of $H$ in $G$ has pairwise distinct edge colors. Copies are subgraphs and may have extra edges among their vertices in $G$. Colors may be reused on edges that lie on no common copy of $H$.",
+      "id": "exact-host-minimum",
+      "lean_fragment": "noncomputable def e809StrongChromaticNum {α : Type*} (H : SimpleGraph α)\n    (n e : ℕ) : ℕ :=\n  sInf {r | ∃ G : SimpleGraph (Fin n), G.edgeSet.ncard = e ∧\n    ∃ c : G.EdgeLabeling (Fin r), ∀ f : H.Copy G,\n      Function.Injective (c.pullback f.toHom)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "副本按子图计，其顶点在 $G$ 中可以另有连边。不共处于任何一个 $H$ 副本的边可以同色。",
+      "id": "rainbow-copy",
+      "lean_fragment": "    ∃ c : G.EdgeLabeling (Fin r), ∀ f : H.Copy G,\n      Function.Injective (c.pullback f.toHom)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\chi_S\\left(n,\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor+1,C_\\ell\\right)\n=(1+o(1))\\,\\frac{n^2}{8}\n\\qquad\\text{as }n\\to\\infty?\n$$",
+      "id": "asymptotic-ratio",
+      "lean_fragment": "    (fun n : ℕ ↦\n      (e809StrongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]\n      fun n ↦ (n : ℝ) ^ 2 / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "误差项 $o(1)$ 可以依赖于 $\\ell$。",
+      "id": "fixed-length-error",
+      "lean_fragment": "  ∀ k : ℕ, 3 ≤ k →\n    (fun n : ℕ ↦\n      (e809StrongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]\n      fun n ↦ (n : ℝ) ^ 2 / 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-444ef57813ca5e0955f17fffe29c56323601d75b",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition captures both asymptotic bounds with the original exact edge count and minimum palette. Shahab’s fixed Lean bridge supplies a positive result for every cycle length in the proposition.",
+      "credit": "Burr, Erdős, Graham and Sós posed the threshold conjecture after Theorem 5.1 in 1989. Bucić, Chen and Ma proved the cases of length at least nine. Shahab proved the seven-cycle case and combined the results in Corollary 1.2.",
+      "motivation": "A balanced complete bipartite graph contains no odd cycle. At one edge above its edge count, the problem asks for the sharp leading constant in the fewest colors that make every copy of a given odd cycle rainbow.",
+      "statement": "For every fixed odd integer $\\ell\\ge 7$, is it true that\n$$\n\\chi_S\\left(n,\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor+1,C_\\ell\\right)\n=(1+o(1))\\,\\frac{n^2}{8}\n\\qquad\\text{as }n\\to\\infty?\n$$\nThe term $o(1)$ may depend on $\\ell$.",
+      "title": "The Burr–Erdős–Graham–Sós maximal anti-Ramsey conjecture for odd cycles"
+    },
+    "zh": {
+      "contribution": "登记的 Lean 命题保留原题的恰好边数和最少调色板，刻画其渐近上下界。Shahab 的固定 Lean 桥为命题所含的每种奇圈长度提供肯定解答。",
+      "credit": "Burr、Erdős、Graham 和 Sós 于 1989 年在定理 5.1 之后提出门槛猜想。Bucić、Chen 和 Ma 证明了长度至少为九的情形。Shahab 证明了七圈情形，并在推论 1.2 中合并两项结果。",
+      "motivation": "均衡完全二分图不含奇圈。边数刚超过这类图的边数时，原题问能让一种固定奇圈的每个副本各边异色的最少颜色数，其渐近首项常数是多少。",
+      "statement": "对每个固定的奇整数 $\\ell\\ge 7$，当 $n\\to\\infty$ 时，是否有\n$$\n\\chi_S\\left(n,\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor+1,C_\\ell\\right)\n=(1+o(1))\\,\\frac{n^2}{8}\\,?\n$$\n误差项 $o(1)$ 可以依赖于 $\\ell$。",
+      "title": "Burr–Erdős–Graham–Sós 奇圈极大反 Ramsey 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-085851-F4BB-MaximalAntiRamseyConstantForOddCycles",
+  "review_scope": {
+    "boundary_cases": "k=3 给出七圈，k=4 给出九圈。n=0、1、2 时门槛边数不可行，但自然数 atTop 只看最终行为。对每个 n≥3，均衡完全二分图的较大一侧至少有两个顶点，可以加入一条内部边。",
+    "correspondence": {
+      "conclusion": "最小颜色数转为实数后，在自然数的 atTop 上与实数 n²/8 渐近等价。因比较函数最终严格为正，等价于两者的比趋于一，恰好保留双边渐近。",
+      "correspondence": "两个语言的冻结题面均写明精确门槛和固定圈长。精确边数上的可行调色板最小值等于最少实际用色数，因为可将所用颜色一一重标为 Fin r。",
+      "definitions": "第 263–264 页先对给定宿主要求每个普通子图副本全异色，再在恰有 n 个顶点、e 条边的简单图上取最少颜色数。Lean 的 Fin n、边集基数等式和 sInf 对应这三项。",
+      "hypotheses": "令 ℓ=2k+1。自然数 k≥3 与奇数 ℓ≥7 一一对应。k 在关于 n 的渐近命题之外固定，边数采用自然数除法计算的 floor(n²/4)+1。",
+      "reviewer": "site-review-GOp7A6Mh3gYZ2rmtZEUIa896HMhA4vlRU5scCnh6uvU",
+      "scope": "本题是第 270 页门槛等式。前一句问定理 5.1 的一般下界常数，后文式 (5.1) 讨论近完全宿主，分别有不同的边数范围和结论。",
+      "source_statement": "BEGS89 第 270 页定理 5.1 证明后首段明确猜测，对每个奇数圈长至少为七，恰在 t₂(n)+1 条边时，最少颜色数渐近等于 n²/8。第 263–264 页给出极小值定义。"
+    },
+    "dependencies": "目标从 Mathlib 取得 SimpleGraph、Copy、edgeSet.ncard、EdgeLabeling、pullback 与渐近等价。已有证明引文在其固定版本经 PaletteBridge 和 AsymptoticBridge 对应目标定义。",
+    "domains": "n、e、k 和调色板大小 r 属于自然数。Fin n 给出 n 个标号顶点，SimpleGraph 及其无序边集给出有限简单图，极限中的值和比较函数取实数。",
+    "nonvacuity": "对任意 n≥3，均衡完全二分图加一条内部边给出精确门槛宿主。给每条边不同的颜色即有可行有限调色板，非空自然数集合有最小元，极限不会依赖空集下确界。",
+    "preparer": "site-publication-444ef57813ca5e0955f17fffe29c56323601d75b",
+    "reviewer": "site-review-GOp7A6Mh3gYZ2rmtZEUIa896HMhA4vlRU5scCnh6uvU",
+    "source_sha256": "224296158c9cc7514e5b3fe86876709ebfe5042d87b92c23681c24c79d101816",
+    "target_digest": "91949e9c81345bebe69cff1f363f05c4285e796d01c4db48b8cabbb39d6789f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. L. Graham",
+      "V. T. Sós"
+    ],
+    "locator": "BEGS89, Section 5, printed p. 270 (PDF p. 8), threshold sentence in the first paragraph after the proof of Theorem 5.1. See pp. 263–264 for the minimum-color definition.",
+    "path": "README.md",
+    "prior_credit": "Burr, Erdős, Graham and Sós posed the threshold conjecture and proved a quadratic lower bound. Matija Bucić, Kaizhe Chen and Jie Ma established the asymptotic for every fixed odd length at least nine. Asad Shahab proved the seven-cycle case and combined it with the longer-cycle theorem in Corollary 1.2. Shahab’s pinned Lean bridge gives the complete positive threshold statement.",
+    "revision": "444ef57813ca5e0955f17fffe29c56323601d75b",
+    "sha256": "224296158c9cc7514e5b3fe86876709ebfe5042d87b92c23681c24c79d101816"
+  },
+  "source_digest": "224296158c9cc7514e5b3fe86876709ebfe5042d87b92c23681c24c79d101816",
+  "sources": {
+    "README.md": {
+      "sha256": "224296158c9cc7514e5b3fe86876709ebfe5042d87b92c23681c24c79d101816"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe extremal color count follows Formal Conjectures, Erdős Problem 809\n(Copyright 2026 The Formal Conjectures Authors, Apache-2.0).\nThe rainbow condition is written directly using Mathlib's edge-label pullback.\n-/\n\nopen SimpleGraph Filter Asymptotics\n\n/-- The least palette size for an exact-edge host whose copies of `H` are rainbow. -/\nnoncomputable def e809StrongChromaticNum {α : Type*} (H : SimpleGraph α)\n    (n e : ℕ) : ℕ :=\n  sInf {r | ∃ G : SimpleGraph (Fin n), G.edgeSet.ncard = e ∧\n    ∃ c : G.EdgeLabeling (Fin r), ∀ f : H.Copy G,\n      Function.Injective (c.pullback f.toHom)}\n\n/-- The minimum number of colors is asymptotic to n²/8 for each fixed odd cycle\nof length at least seven at one edge above the bipartite Turán threshold. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    (fun n : ℕ ↦\n      (e809StrongChromaticNum (cycleGraph (2 * k + 1)) n (n ^ 2 / 4 + 1) : ℝ)) ~[atTop]\n      fun n ↦ (n : ℝ) ^ 2 / 8\n",
+    "state": "preparing",
+    "target_digest": "91949e9c81345bebe69cff1f363f05c4285e796d01c4db48b8cabbb39d6789f6"
+  },
+  "target_id": "proposition"
+}
