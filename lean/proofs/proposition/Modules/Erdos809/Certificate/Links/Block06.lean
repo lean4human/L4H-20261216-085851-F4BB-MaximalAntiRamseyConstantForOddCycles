@@ -10,31 +10,6 @@ The exact integer basis identities below connect these literal entries to PSD.
 
 namespace Erdos809.Certificate.Link06
 
-noncomputable def basis : Matrix (Fin 23) (Fin 18) ℤ := ![
-  ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, 0, 0],
-  ![0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]
-
 noncomputable def Qnumerator : Matrix (Fin 23) (Fin 23) ℤ := ![
   ![1487573183604096, 600161470492032, 600161470492032, 601848606084480, 481232185160832, 393173335559808, 1233495101468160, 466098337442304, 455115167707392, 676373720038272, 513814073524992, (-1211417130436992), (-600161470492032), (-600161470492032), 3357773799552, (-133405177627008), (-600161470492032), (-600161470492032), (-354352331549952), (-922518790813440), (-379028525119488), (-475282269948672), (-148484481751296)],
   ![600161470492032, 2041667858166912, 2041667858166912, 775818876973824, 372746423749248, 298696331524608, 3030498795943296, 1841757937235712, 227171525636736, 2770846186861440, 2028318153054336, (-3140539430327424), (-2041667858166912), (-2041667858166912), (-1059534105228288), (-684403581720960), (-2041667858166912), (-2041667858166912), (-510653775890304), (-2052430794149760), (-934263653261184), (-898674174403200), (-632557089870336)],
@@ -85,15 +60,15 @@ noncomputable def basisRows : Fin 23 → List (Fin 18 × ℤ) := ![
   [(16, 1)],
   [(17, 1)]]
 
-theorem basis_sparse : ∀ i k, sparseBasisEntry (basisRows i) k = basis i k := by
-  exact of_decide_eq_true (inst := @Nat.decidableForallFin _ _ (fun i =>
-    (inferInstance : Decidable (∀ k, sparseBasisEntry (basisRows i) k = basis i k))))
-    (by decide +kernel)
+noncomputable def basis : Matrix (Fin 23) (Fin 18) ℤ :=
+  fun i k => sparseBasisEntry (basisRows i) k
+
+theorem basis_sparse (i : Fin 23) (k : Fin 18) :
+    sparseBasisEntry (basisRows i) k = basis i k := rfl
 
 noncomputable def basisRowCheck (i : Fin 23) : Bool :=
-  (List.finRange 23).all fun j =>
-    decide ((Block06.scale : ℤ) * Qnumerator i j =
-      (Coefficients.scale : ℤ) * sparseBilinear Block06.A (basisRows i) (basisRows j))
+  scaledSymmetricRowCheck (Block06.scale : ℤ) Qnumerator
+    (fun i j => (Coefficients.scale : ℤ) * sparseBilinear Block06.A (basisRows i) (basisRows j)) i
 
 theorem basis_row_00 : basisRowCheck 0 = true := by decide +kernel
 
@@ -174,7 +149,18 @@ theorem basis_entries : ∀ i j, (Block06.scale : ℤ) * Qnumerator i j =
   have hs := sparseBasis_bilinear Block06.A (basisRows i) (basisRows j)
   simp only [basis_sparse] at hs
   rw [hs]
-  exact of_decide_eq_true (List.all_eq_true.mp (basis_rows_checked i) j (by simp))
+  have hfactor : (Block06.factor : ℤ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.ne_of_gt Block06.factor_positive)
+  have hA := symmetric_of_integerGram Block06.A Block06.W Block06.c
+    (Block06.factor : ℤ) hfactor Block06.gram_entries
+  have hsymm (r s : Fin 23) :
+      (Coefficients.scale : ℤ) * sparseBilinear Block06.A (basisRows r) (basisRows s) =
+        (Coefficients.scale : ℤ) * sparseBilinear Block06.A (basisRows s) (basisRows r) :=
+    congrArg (fun value : ℤ => (Coefficients.scale : ℤ) * value)
+      (sparseBilinear_symm Block06.A hA (basisRows r) (basisRows s))
+  exact scaled_entries_of_symmetric_rows (Block06.scale : ℤ)
+    Qnumerator (fun r s => (Coefficients.scale : ℤ) *
+      sparseBilinear Block06.A (basisRows r) (basisRows s)) hsymm basis_rows_checked i j
 
 noncomputable def Qrat : Matrix (Fin 23) (Fin 23) ℚ :=
   fun i j => (Qnumerator i j : ℚ) / Coefficients.scale

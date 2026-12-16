@@ -53,4 +53,18 @@ theorem sparseBasis_bilinear {I : Type*} [Fintype I] [DecidableEq I]
       intro f _
       ring
 
+theorem sparseBilinear_symm {I : Type*} [Fintype I] [DecidableEq I]
+    (A : Matrix I I ℤ) (hA : ∀ i j, A i j = A j i) (row col : List (I × ℤ)) :
+    sparseBilinear A row col = sparseBilinear A col row := by
+  rw [← sparseBasis_bilinear A row col, ← sparseBasis_bilinear A col row, Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  calc
+    sparseBasisEntry row j * A j i * sparseBasisEntry col i =
+        sparseBasisEntry col i * (sparseBasisEntry row j * A j i) := mul_comm _ _
+    _ = sparseBasisEntry col i * A i j * sparseBasisEntry row j := by
+      rw [hA j i, mul_comm (sparseBasisEntry row j) (A i j), ← mul_assoc]
+
 end Erdos809.Certificate

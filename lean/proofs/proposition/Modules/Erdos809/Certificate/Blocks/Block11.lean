@@ -119,8 +119,7 @@ theorem factor_positive : 0 < factor := by decide +kernel
 theorem diagonal_positive : ∀ i, 0 < c i := by decide +kernel
 
 noncomputable def rowCheck (i : Fin 29) : Bool :=
-  (List.finRange 29).all fun j =>
-    decide ((factor : ℤ) * A i j = integerGramEntry W c i j)
+  scaledSymmetricRowCheck (factor : ℤ) A (integerGramEntry W c) i
 
 theorem entry_00 : rowCheck 0 = true := by decide +kernel
 
@@ -216,10 +215,8 @@ theorem all_rows_checked : ∀ i, rowCheck i = true := by
 theorem gram_entries : ∀ i j,
     (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k := by
   intro i j
-  have h := List.all_eq_true.mp (all_rows_checked i) j (by simp)
-  have hentry : (factor : ℤ) * A i j = integerGramEntry W c i j :=
-    of_decide_eq_true h
-  exact hentry.trans (integerGramEntry_eq W c i j)
+  exact (scaled_entries_of_symmetric_rows (factor : ℤ) A (integerGramEntry W c)
+    (integerGramEntry_symm W c) all_rows_checked i j).trans (integerGramEntry_eq W c i j)
 
 noncomputable def R : Matrix (Fin 29) (Fin 29) ℚ := fun i j => (A i j : ℚ) / scale
 

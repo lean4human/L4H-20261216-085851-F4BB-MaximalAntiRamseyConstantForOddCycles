@@ -63,7 +63,7 @@ theorem compatible_aligned_triple_not_triangular {δ : ℝ} (hδ : 1 / 3 < δ)
     (h₂₃ : Compatible G a b c d)
     (hab : G.Adj a b) (hcd : G.Adj c d)
     (hua : Walk2 G u a) (hvb : Walk2 G v b)
-    (huc : Walk2 G u c) (_hvd : Walk2 G v d) : ¬ Walk2 G u v := by
+    (huc : Walk2 G u c) : ¬ Walk2 G u v := by
   intro huv
   have hva : ¬ Walk2 G v a := fun hva => h₁₂.partial_column G hab ⟨hua, hva⟩
   have hvc : ¬ Walk2 G v c := fun hvc => h₁₃.partial_column G hcd ⟨huc, hvc⟩
@@ -90,25 +90,17 @@ theorem compatible_triple_not_triangular {δ : ℝ} (hδ : 1 / 3 < δ)
   have total₁₃ := compatible_triple_cross_total x G hδ hmin h₁₃ h₁₂ (h₂₃.symm G) huv hcd hab
   have total₂₂ := compatible_triple_cross_total x G hδ hmin
     (h₁₂.flip_left G) (h₁₃.flip_left G) h₂₃ huv.symm hab hcd
-  have total₂₃ := compatible_triple_cross_total x G hδ hmin
-    (h₁₃.flip_left G) (h₁₂.flip_left G) (h₂₃.symm G) huv.symm hcd hab
-  have aligned {a b c d : V} (h₁₂ : Compatible G u v a b)
-      (h₁₃ : Compatible G u v c d) (h₂₃ : Compatible G a b c d)
-      (hab : G.Adj a b) (hcd : G.Adj c d)
-      (hua : Walk2 G u a) (huc : Walk2 G u c)
-      (tvab : Walk2 G v a ∨ Walk2 G v b)
-      (tvcd : Walk2 G v c ∨ Walk2 G v d) : ¬ Walk2 G u v := by
-    have hvb := tvab.resolve_left (fun hva => h₁₂.partial_column G hab ⟨hua, hva⟩)
-    have hvd := tvcd.resolve_left (fun hvc => h₁₃.partial_column G hcd ⟨huc, hvc⟩)
-    exact compatible_aligned_triple_not_triangular x G hδ hmin
-      h₁₂ h₁₃ h₂₃ hab hcd hua hvb huc hvd
-  rcases total₁₂ with hua | hub <;> rcases total₁₃ with huc | hud
-  · exact aligned h₁₂ h₁₃ h₂₃ hab hcd hua huc total₂₂ total₂₃
-  · exact aligned h₁₂ (h₁₃.flip_right G) (h₂₃.flip_right G)
-      hab hcd.symm hua hud total₂₂ total₂₃.symm
-  · exact aligned (h₁₂.flip_right G) h₁₃ (h₂₃.flip_left G)
-      hab.symm hcd hub huc total₂₂.symm total₂₃
-  · exact aligned (h₁₂.flip_right G) (h₁₃.flip_right G)
-      ((h₂₃.flip_left G).flip_right G) hab.symm hcd.symm hub hud total₂₂.symm total₂₃.symm
+  have finish {a b : V} (h₁₂ : Compatible G u v a b) (h₂₃ : Compatible G a b c d)
+      (hab : G.Adj a b) (hua : Walk2 G u a) (hvb : Walk2 G v b) : ¬ Walk2 G u v := by
+    rcases total₁₃ with huc | hud
+    · exact compatible_aligned_triple_not_triangular x G hδ hmin h₁₂ h₁₃ h₂₃ hab hcd hua hvb huc
+    · exact compatible_aligned_triple_not_triangular x G hδ hmin
+        h₁₂ (h₁₃.flip_right G) (h₂₃.flip_right G) hab hcd.symm hua hvb hud
+  rcases total₁₂ with hua | hub
+  · exact finish h₁₂ h₂₃ hab hua
+      (total₂₂.resolve_left (fun hva => h₁₂.partial_column G hab ⟨hua, hva⟩))
+  · have h₁₂' := h₁₂.flip_right G
+    exact finish h₁₂' (h₂₃.flip_left G) hab.symm hub
+      (total₂₂.resolve_right (fun hvb => h₁₂'.partial_column G hab.symm ⟨hub, hvb⟩))
 
 end Erdos809

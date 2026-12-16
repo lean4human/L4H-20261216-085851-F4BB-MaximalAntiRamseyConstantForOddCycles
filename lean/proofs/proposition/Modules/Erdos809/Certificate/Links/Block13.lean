@@ -10,38 +10,6 @@ The exact integer basis identities below connect these literal entries to PSD.
 
 namespace Erdos809.Certificate.Link13
 
-noncomputable def basis : Matrix (Fin 30) (Fin 30) ℤ := ![
-  ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]
-
 noncomputable def Qnumerator : Matrix (Fin 30) (Fin 30) ℤ := ![
   ![580702778363520, (-161415171183744), 146735184369024, (-40656205687680), (-75688802656128), 93885023230848, 123986595742848, 179961425834112, 4960937625984, 34305883786368, (-56553850263168), (-75688802656128), 93885023230848, 123986595742848, 179961425834112, 54799949132928, 78410289240576, 98034999833088, 24889100124672, (-143016833388672), (-167764776780672), 4960937625984, 34305883786368, (-56553850263168), 24889100124672, (-143016833388672), (-167764776780672), (-264392671266432), (-482407192964736), (-581454800967168)],
   ![(-161415171183744), 567928288055808, 27319826821248, 158367684028032, 29925413864064, (-43220687304960), (-25834532373504), (-43000005862656), (-24234129303552), (-49329875781504), 50148872845056, 29925413864064, (-43220687304960), (-25834532373504), (-43000005862656), (-30467007131904), 36132691272192, (-124972335036288), 34547420132352, 51568632903168, 70686774527616, (-24234129303552), (-49329875781504), 50148872845056, 34547420132352, 51568632903168, 70686774527616, (-60126112456704), 68123218136832, 184854501081216],
@@ -106,15 +74,15 @@ noncomputable def basisRows : Fin 30 → List (Fin 30 × ℤ) := ![
   [(28, 1)],
   [(29, 1)]]
 
-theorem basis_sparse : ∀ i k, sparseBasisEntry (basisRows i) k = basis i k := by
-  exact of_decide_eq_true (inst := @Nat.decidableForallFin _ _ (fun i =>
-    (inferInstance : Decidable (∀ k, sparseBasisEntry (basisRows i) k = basis i k))))
-    (by decide +kernel)
+noncomputable def basis : Matrix (Fin 30) (Fin 30) ℤ :=
+  fun i k => sparseBasisEntry (basisRows i) k
+
+theorem basis_sparse (i : Fin 30) (k : Fin 30) :
+    sparseBasisEntry (basisRows i) k = basis i k := rfl
 
 noncomputable def basisRowCheck (i : Fin 30) : Bool :=
-  (List.finRange 30).all fun j =>
-    decide ((Block13.scale : ℤ) * Qnumerator i j =
-      (Coefficients.scale : ℤ) * sparseBilinear Block13.A (basisRows i) (basisRows j))
+  scaledSymmetricRowCheck (Block13.scale : ℤ) Qnumerator
+    (fun i j => (Coefficients.scale : ℤ) * sparseBilinear Block13.A (basisRows i) (basisRows j)) i
 
 theorem basis_row_00 : basisRowCheck 0 = true := by decide +kernel
 
@@ -216,7 +184,18 @@ theorem basis_entries : ∀ i j, (Block13.scale : ℤ) * Qnumerator i j =
   have hs := sparseBasis_bilinear Block13.A (basisRows i) (basisRows j)
   simp only [basis_sparse] at hs
   rw [hs]
-  exact of_decide_eq_true (List.all_eq_true.mp (basis_rows_checked i) j (by simp))
+  have hfactor : (Block13.factor : ℤ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.ne_of_gt Block13.factor_positive)
+  have hA := symmetric_of_integerGram Block13.A Block13.W Block13.c
+    (Block13.factor : ℤ) hfactor Block13.gram_entries
+  have hsymm (r s : Fin 30) :
+      (Coefficients.scale : ℤ) * sparseBilinear Block13.A (basisRows r) (basisRows s) =
+        (Coefficients.scale : ℤ) * sparseBilinear Block13.A (basisRows s) (basisRows r) :=
+    congrArg (fun value : ℤ => (Coefficients.scale : ℤ) * value)
+      (sparseBilinear_symm Block13.A hA (basisRows r) (basisRows s))
+  exact scaled_entries_of_symmetric_rows (Block13.scale : ℤ)
+    Qnumerator (fun r s => (Coefficients.scale : ℤ) *
+      sparseBilinear Block13.A (basisRows r) (basisRows s)) hsymm basis_rows_checked i j
 
 noncomputable def Qrat : Matrix (Fin 30) (Fin 30) ℚ :=
   fun i j => (Qnumerator i j : ℚ) / Coefficients.scale

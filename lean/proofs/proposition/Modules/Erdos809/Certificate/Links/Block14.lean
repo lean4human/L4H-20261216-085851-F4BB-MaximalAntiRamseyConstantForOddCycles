@@ -10,38 +10,6 @@ The exact integer basis identities below connect these literal entries to PSD.
 
 namespace Erdos809.Certificate.Link14
 
-noncomputable def basis : Matrix (Fin 30) (Fin 26) ℤ := ![
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1)],
-  ![1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, 0],
-  ![0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-1), 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-  ![0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]
-
 noncomputable def Qnumerator : Matrix (Fin 30) (Fin 30) ℤ := ![
   ![564169469815872, 30187372346496, 143271002060928, 129796936061184, 30187372346496, 143271002060928, (-100399960833408), (-70533157083264), 129796936061184, (-70533157083264), (-129796936061184), 30187372346496, 143271002060928, (-100399960833408), (-70533157083264), (-100399960833408), (-160474566528), (-202272956863488), (-70533157083264), (-202272956863488), (-351382652957952), 129796936061184, (-70533157083264), (-129796936061184), (-70533157083264), (-202272956863488), (-351382652957952), (-129796936061184), (-351382652957952), (-564169469815872)],
   ![30187372346496, 389466520064640, 157235594795136, 127517603280768, (-149138176655232), (-70519315993344), 25694442635904, 28227802320000, (-50686466746752), (-10207486702080), 50686466746752, (-149138176655232), (-70519315993344), 25694442635904, 28227802320000, (-71109632882304), 2636313516288, (-43592755201920), (-31934767045248), 8783130357504, (-23146182328320), (-50686466746752), (-10207486702080), 50686466746752, (-31934767045248), 8783130357504, (-23146182328320), (-127517603280768), (-12365995348224), (-30187372346496)],
@@ -106,15 +74,15 @@ noncomputable def basisRows : Fin 30 → List (Fin 26 × ℤ) := ![
   [(24, 1)],
   [(25, 1)]]
 
-theorem basis_sparse : ∀ i k, sparseBasisEntry (basisRows i) k = basis i k := by
-  exact of_decide_eq_true (inst := @Nat.decidableForallFin _ _ (fun i =>
-    (inferInstance : Decidable (∀ k, sparseBasisEntry (basisRows i) k = basis i k))))
-    (by decide +kernel)
+noncomputable def basis : Matrix (Fin 30) (Fin 26) ℤ :=
+  fun i k => sparseBasisEntry (basisRows i) k
+
+theorem basis_sparse (i : Fin 30) (k : Fin 26) :
+    sparseBasisEntry (basisRows i) k = basis i k := rfl
 
 noncomputable def basisRowCheck (i : Fin 30) : Bool :=
-  (List.finRange 30).all fun j =>
-    decide ((Block14.scale : ℤ) * Qnumerator i j =
-      (Coefficients.scale : ℤ) * sparseBilinear Block14.A (basisRows i) (basisRows j))
+  scaledSymmetricRowCheck (Block14.scale : ℤ) Qnumerator
+    (fun i j => (Coefficients.scale : ℤ) * sparseBilinear Block14.A (basisRows i) (basisRows j)) i
 
 theorem basis_row_00 : basisRowCheck 0 = true := by decide +kernel
 
@@ -216,7 +184,18 @@ theorem basis_entries : ∀ i j, (Block14.scale : ℤ) * Qnumerator i j =
   have hs := sparseBasis_bilinear Block14.A (basisRows i) (basisRows j)
   simp only [basis_sparse] at hs
   rw [hs]
-  exact of_decide_eq_true (List.all_eq_true.mp (basis_rows_checked i) j (by simp))
+  have hfactor : (Block14.factor : ℤ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.ne_of_gt Block14.factor_positive)
+  have hA := symmetric_of_integerGram Block14.A Block14.W Block14.c
+    (Block14.factor : ℤ) hfactor Block14.gram_entries
+  have hsymm (r s : Fin 30) :
+      (Coefficients.scale : ℤ) * sparseBilinear Block14.A (basisRows r) (basisRows s) =
+        (Coefficients.scale : ℤ) * sparseBilinear Block14.A (basisRows s) (basisRows r) :=
+    congrArg (fun value : ℤ => (Coefficients.scale : ℤ) * value)
+      (sparseBilinear_symm Block14.A hA (basisRows r) (basisRows s))
+  exact scaled_entries_of_symmetric_rows (Block14.scale : ℤ)
+    Qnumerator (fun r s => (Coefficients.scale : ℤ) *
+      sparseBilinear Block14.A (basisRows r) (basisRows s)) hsymm basis_rows_checked i j
 
 noncomputable def Qrat : Matrix (Fin 30) (Fin 30) ℚ :=
   fun i j => (Qnumerator i j : ℚ) / Coefficients.scale
