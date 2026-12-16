@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=3 对应七圈，k=4 对应九圈。三圈和五圈在所引原句的范围之外。",
+      "clause": "odd-cycle-range",
+      "conclusion": "每个允许的长度都在同一个命题中得到 n²/8 的阈值渐近式。",
+      "definitions": "cycleGraph (2 * k + 1) 对应原论文以奇数长度为下标的 C_ℓ。",
+      "dependencies": "Mathlib 的 cycleGraph 表示给定长度的圈，外层自然数量词固定该长度。",
+      "hypotheses": "自然数条件 3 ≤ k 与奇数长度 ℓ≥7 一一对应，没有加上其他圈长假设。",
+      "nonvacuity": "k=3 是范围内的显式实例，且精确门槛宿主对所有 n≥3 存在。",
+      "quantifiers": "全称量化遍及每个自然数 k≥3，先固定 k 再使 n 趋于无穷。",
+      "scope_and_credit": "BEGS89 第 270 页给出所有奇长度至少为七的提问。Shahab 推论 1.2 和固定 full 声明覆盖同一范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 n=4 时取 5 条边，n=5 时取 7 条边，覆盖两种奇偶性。",
+      "clause": "exact-edge-threshold",
+      "conclusion": "目标把 floor(n²/4)+1 作为确切边数传给最少颜色数函数。",
+      "definitions": "均衡两部的大小分别是 floor(n/2) 和 ceil(n/2)，乘积为 floor(n²/4)。",
+      "dependencies": "边数参数使用自然数除法实现向下取整，有限宿主的边数由 edgeSet.ncard 计算。",
+      "hypotheses": "Lean 的 n 与边数都是自然数，故除以四取商后加一，零余数与非零余数都保留。",
+      "nonvacuity": "每个 n≥3 的均衡完全二分图都有一对同侧顶点，加入其间的一条边即可达到边数。",
+      "quantifiers": "对每个固定圈长，n 取所有充分大的自然数，边数由各个 n 唯一确定。",
+      "scope_and_credit": "门槛来自 BEGS89 第 269 页对固定奇圈的 Turán 数说明和第 270 页的猜想句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=0 时允许空调色板。阈值仅在 n≥3 后可行，而目标关于 n 的极限忽略较小的 n。",
+      "clause": "exact-host-minimum",
+      "conclusion": "任意实际使用 r 种颜色的染色可重标为 Fin r。任意 Fin r 标记用色至多 r。两方向证明两个极小值相等。",
+      "definitions": "Fin n 赋予恰好 n 个顶点，边集基数等于 e。Fin r 是整个边标记函数的有限值域。",
+      "dependencies": "Mathlib 的 sInf 在非空自然数集合上给出最小元素。上游 exact_palette_minimum 也通过 IsLeast 验证保存实际达到的值。",
+      "hypotheses": "有限简单图的任意顶点集可以重标为 Fin n。自然数 e 处于可行范围时存在精确边数宿主。",
+      "nonvacuity": "任选 e 条完全图的边，并用不同颜色染每条边，便得到一个候选。非空的候选集在自然数中取到最小值。",
+      "quantifiers": "对每个 r 检查是否存在一个精确边数宿主及其有效边染色，再对所有合格 r 取最小值。",
+      "scope_and_credit": "第 263 页摘要和第 264 页第 1 节定义了这个极小值。Shahab 的调色板桥把至少边数的最小值转成了恰好边数的最小值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "带弦的圈仍然是普通子图副本。宿主内没有给定的圈时，副本条件为空全称。",
+      "clause": "rainbow-copy",
+      "conclusion": "该条件精确实现论文所谓 totally multicolored，且允许在互不共处同一副本的边上重用颜色。",
+      "definitions": "H.Copy G 是保持邻接的单射，pullback 把宿主边颜色拉回副本。其单射性恰是副本内边色两两不同。",
+      "dependencies": "Mathlib 的 Copy.toHom 给出拉回所需的图同态。上游 IsRainbow 展开后是同一 Function.Injective 表达式。",
+      "hypotheses": "宿主顶点间允许额外边。两个同色边只在共处一个被量化的副本时形成冲突。",
+      "nonvacuity": "逐边使用不同颜色始终满足条件。固定奇圈超过其 Turán 门槛后，充分大的宿主确实含有该圈。",
+      "quantifiers": "单个宿主和单次染色必须对每个 H.Copy G 成立，各副本共享同一个边标记 c。",
+      "scope_and_credit": "BEGS89 第 264 页明确写出副本按非诱导子图计。冻结稿的两种语言均表达了这一点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 的分母为零。atTop 可限制到 n≥3，此后比较函数为正且最小值有定义。",
+      "clause": "asymptotic-ratio",
+      "conclusion": "比值趋 1 等价于论文的 (1+o(1))n²/8，给出匹配的下界和上界。",
+      "definitions": "以实数 n²/8 为比较函数，渐近等价意味着二者之差是相对于该比较函数的小量。",
+      "dependencies": "目标使用 Mathlib 的 Asymptotics 和 Filter。固定证明的 ratio_tendsto_one 用匹配的误差上下界证明比值极限。",
+      "hypotheses": "分母在 n≥1 时为正。精确门槛从 n≥3 起可行，颜色数强制转换成实数。",
+      "nonvacuity": "对每个充分大的 n 都有可行候选并达到最小值，所比较的是实际极值序列。",
+      "quantifiers": "在每个给定圈长下，极限取自然数的 atTop，允许对各个误差容限选择足够大的起点。",
+      "scope_and_credit": "原版定理 5.1 证明的是某个正的二次下界常数。第 270 页后续猜想及后来推论 1.2 才给出精确渐近式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "圈长七和九各自适用，目标没有要求同一个起点对所有圈长同时成立。",
+      "clause": "fixed-length-error",
+      "conclusion": "Lean 的量词作用域正对应中文的误差项可以依赖于 ℓ，也对应英文末句。",
+      "definitions": "冻结稿中的 o(1) 是相应固定圈长的实数比值减一，该差在 n 趋于无穷时趋于零。",
+      "dependencies": "固定 full 声明将 k 与其下界交给 Erdos809.erdos_809，之后对这个圈长应用 asymptotic_bridge。",
+      "hypotheses": "所有 k≥3 分别满足同一个精确边数和实数常数，命题允许不同圈长有不同收敛速度。",
+      "nonvacuity": "每个固定 k 和任意充分大的 n 都存在候选宿主，因此该误差由实际的颜色数定义。",
+      "quantifiers": "先取任意 k≥3，再对 n 取渐近极限，因此收敛的起点可随固定的 k 和误差容限变化。",
+      "scope_and_credit": "Bucić、Chen 和 Ma 的定理覆盖 k≥4，Shahab 的七圈定理覆盖 k=3。Shahab 的推论与固定 Lean 声明合并了两部分。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd8ff36aac6bc0163eeff3f012fbe20ed7a1d9507f3af296ecfc66549cb4fa62",
+  "repository": "lean4human/L4H-20261216-085851-F4BB-MaximalAntiRamseyConstantForOddCycles",
+  "reviewer_operation": "site-review-GOp7A6Mh3gYZ2rmtZEUIa896HMhA4vlRU5scCnh6uvU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对 BEGS89 原版摘要和第 1 节（印刷第 263–264 页），以及定理 5.1 证明完成后的首段（印刷第 270 页、PDF 第 8 页）。原句中的奇数圈长至少为七、恰好 t₂(n)+1 条边及 (1+o(1))n²/8 都保留。前一句的一般下界问题和紧随其后的式 (5.1) 有各自的范围。两种语言的题名、题面和假设与管理稿及原请求相符。英文题面、英文假设、中文题面、中文假设中的 4、17、5、17 处公式经 KaTeX 0.19.1 严格渲染通过。管理引文以 original-conjecture 归属本论文及四位作者。Bucić、Chen 和 Ma 的定理 1.2 支持长奇圈，作为部分解答留在背景。Shahab 的定理 1.1 与推论 1.2、固定提交 15f8839e2a21f64fc5558714506ebba465926eda 的 Erdos809.FormalConjecturesBridge.full 对应完整结果。两条完整解答引文的 prior-solution 已保存在管理记录。目标保留 open-question 登记，五个主站编辑标签为 graph-theory、ramsey-theory、research-paper、conjecture、erdos-problems。站内证明状态由题仓验证回执决定。本次为原文与目标的静态独立评审。",
+  "source_digest": "224296158c9cc7514e5b3fe86876709ebfe5042d87b92c23681c24c79d101816",
+  "target_id": "proposition"
+}
