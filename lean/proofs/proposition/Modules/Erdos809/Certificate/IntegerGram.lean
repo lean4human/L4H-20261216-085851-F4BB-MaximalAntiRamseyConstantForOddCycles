@@ -1,10 +1,30 @@
 -- Modified for Lean4Human from Asad Shahab and contributors, Apache-2.0.
 import Erdos809.Certificate.Reflection
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Convert
 
 namespace Erdos809.Certificate
+
+/-- Evaluate the exact Gram entry in index order. Test zero factors before
+reducing the corresponding diagonal weight. -/
+def integerGramEntry {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
+    (c : Fin n → ℕ) (i j : Fin n) : ℤ :=
+  (List.ofFn fun k : Fin n =>
+    if W i k = 0 ∨ W j k = 0 then 0 else W i k * (c k : ℤ) * W j k).sum
+
+theorem integerGramEntry_eq {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
+    (c : Fin n → ℕ) (i j : Fin n) :
+    integerGramEntry W c i j = ∑ k, W i k * (c k : ℤ) * W j k := by
+  rw [integerGramEntry, Fin.sum_ofFn]
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases h : W i k = 0 ∨ W j k = 0
+  · rcases h with h | h
+    · simp [h]
+    · simp [h]
+  · exact if_neg h
 
 /-- Fraction-free Gram witnesses avoid reducing rational Gaussian elimination
 inside the kernel. The witness equality uses only integer sums and products. -/

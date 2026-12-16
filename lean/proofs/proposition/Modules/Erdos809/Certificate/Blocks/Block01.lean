@@ -206,7 +206,7 @@ theorem diagonal_positive : ∀ i, 0 < c i := by decide +kernel
 
 noncomputable def rowCheck (i : Fin 55) : Bool :=
   (List.finRange 55).all fun j =>
-    decide ((factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k)
+    decide ((factor : ℤ) * A i j = integerGramEntry W c i j)
 
 theorem entry_00 : rowCheck 0 = true := by decide +kernel
 
@@ -381,7 +381,9 @@ theorem gram_entries : ∀ i j,
     (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k := by
   intro i j
   have h := List.all_eq_true.mp (all_rows_checked i) j (by simp)
-  exact of_decide_eq_true h
+  have hentry : (factor : ℤ) * A i j = integerGramEntry W c i j :=
+    of_decide_eq_true h
+  exact hentry.trans (integerGramEntry_eq W c i j)
 
 noncomputable def R : Matrix (Fin 55) (Fin 55) ℚ := fun i j => (A i j : ℚ) / scale
 

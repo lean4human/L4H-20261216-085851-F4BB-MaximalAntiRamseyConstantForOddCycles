@@ -37,7 +37,8 @@ theorem scaled_integer_basis_eq {K n m : Type*} [Field K] [CharZero K]
       intro k _
       change ((B i k : K) * (A k l : K) * (B j l : K)) / scaleA =
         (B i k : K) * ((A k l : K) / scaleA) * (B j l : K)
-      ring
+      simp only [div_eq_mul_inv, mul_assoc]
+      rw [mul_comm (B j l : K) ((scaleA : K)⁻¹)]
 
 theorem posSemidef_of_scaled_integer_basis {K n m : Type*}
     [Field K] [LinearOrder K] [IsStrictOrderedRing K]

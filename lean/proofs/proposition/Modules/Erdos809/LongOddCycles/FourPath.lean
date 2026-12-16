@@ -39,10 +39,10 @@ lemma hasAvoidingPath_four_sup_edge_iff {x y : V} (hxy : x ≠ y) :
     have hedge : ∀ e ∈ p.edges, e ∈ G.edgeSet := by
       intro e he
       have he' := p.edges_subset_edgeSet he
-      rw [SimpleGraph.edgeSet_sup, SimpleGraph.edge_edgeSet_of_ne hxy] at he'
-      rcases he' with h | h
+      rw [SimpleGraph.edgeSet_sup, SimpleGraph.edgeSet_edge_of_ne hxy] at he'
+      rcases Set.mem_or_mem_of_mem_union he' with h | h
       · exact h
-      · have heq : e = s(x, y) := h
+      · have heq : e = s(x, y) := Set.mem_singleton_iff.mp h
         subst e
         exact (endpoint_edge_not_mem_of_isPath hp (by omega) he).elim
     refine ⟨p.transfer G hedge, hp.transfer hedge, ?_, ?_⟩

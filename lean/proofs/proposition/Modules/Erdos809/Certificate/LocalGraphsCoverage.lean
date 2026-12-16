@@ -311,7 +311,33 @@ private def group15 : CheckedCoverage 983040 65536 :=
   (join (join (join (join Coverage.Block240.block Coverage.Block241.block) (join Coverage.Block242.block Coverage.Block243.block)) (join (join Coverage.Block244.block Coverage.Block245.block) (join Coverage.Block246.block Coverage.Block247.block))) (join (join (join Coverage.Block248.block Coverage.Block249.block) (join Coverage.Block250.block Coverage.Block251.block)) (join (join Coverage.Block252.block Coverage.Block253.block) (join Coverage.Block254.block Coverage.Block255.block))))
 
 private def allCoverage : CheckedCoverage 0 (4 ^ 10) :=
-  (join (join (join (join group00 group01) (join group02 group03)) (join (join group04 group05) (join group06 group07))) (join (join (join group08 group09) (join group10 group11)) (join (join group12 group13) (join group14 group15))))
+  let pair00 : CheckedCoverage 0 131072 :=
+    @CheckedCoverage.join 0 65536 65536 group00 group01
+  let pair01 : CheckedCoverage 131072 131072 :=
+    @CheckedCoverage.join 131072 65536 65536 group02 group03
+  let pair02 : CheckedCoverage 262144 131072 :=
+    @CheckedCoverage.join 262144 65536 65536 group04 group05
+  let pair03 : CheckedCoverage 393216 131072 :=
+    @CheckedCoverage.join 393216 65536 65536 group06 group07
+  let pair04 : CheckedCoverage 524288 131072 :=
+    @CheckedCoverage.join 524288 65536 65536 group08 group09
+  let pair05 : CheckedCoverage 655360 131072 :=
+    @CheckedCoverage.join 655360 65536 65536 group10 group11
+  let pair06 : CheckedCoverage 786432 131072 :=
+    @CheckedCoverage.join 786432 65536 65536 group12 group13
+  let pair07 : CheckedCoverage 917504 131072 :=
+    @CheckedCoverage.join 917504 65536 65536 group14 group15
+  let quarter00 : CheckedCoverage 0 262144 :=
+    @CheckedCoverage.join 0 131072 131072 pair00 pair01
+  let quarter01 : CheckedCoverage 262144 262144 :=
+    @CheckedCoverage.join 262144 131072 131072 pair02 pair03
+  let quarter02 : CheckedCoverage 524288 262144 :=
+    @CheckedCoverage.join 524288 131072 131072 pair04 pair05
+  let quarter03 : CheckedCoverage 786432 262144 :=
+    @CheckedCoverage.join 786432 131072 131072 pair06 pair07
+  @CheckedCoverage.join 0 524288 524288
+    (@CheckedCoverage.join 0 262144 262144 quarter00 quarter01)
+    (@CheckedCoverage.join 524288 262144 262144 quarter02 quarter03)
 
 theorem every_admissible_is_representative (g : LocalGraph) (ha : Admissible g) :
     ∃ r : Fin 1436, ∃ p : Fin 120, relabel (Data.representatives r) (Data.permutations p) = g :=

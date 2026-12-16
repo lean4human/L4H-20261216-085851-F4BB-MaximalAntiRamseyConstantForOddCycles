@@ -49,7 +49,7 @@ theorem exists_greedy_avoiding_path [Fintype V] [DecidableEq V] [DecidableRel G.
 /-- The first endpoint never reappears in the tail of a simple path. -/
 lemma start_not_mem_tail {p : G.Walk u v} (hp : p.IsPath) : u ∉ p.support.tail := by
   have hn := hp.support_nodup
-  rw [p.support_eq_cons] at hn
+  rw [← p.cons_tail_support] at hn
   exact (List.nodup_cons.mp hn).1
 
 /-- Simple paths concatenate without any loss of length if their supports meet
