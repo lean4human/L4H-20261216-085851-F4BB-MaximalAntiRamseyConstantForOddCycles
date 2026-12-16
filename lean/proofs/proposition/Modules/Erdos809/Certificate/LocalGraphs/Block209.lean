@@ -1,0 +1,142 @@
+-- Modified for Lean4Human from Asad Shahab and contributors, Apache-2.0.
+import Erdos809.Certificate.PackedCoverage
+
+noncomputable section
+
+namespace Erdos809.Certificate.LocalGraph.Coverage.Block209
+
+open CheckedCoverage
+
+private def unit00 : CheckedCoverage 856064 64 :=
+  packed 856064 0x40517e7feefcfd0df9b93bf3ff8fe7f3afcfba5f9788bf3f44fe7dd5fcfa9df9116bf3728fe5e25fc88bbf88dfbf40337e7fb2fcfc95f9800ff3fdafe7efefcfb2df9440bf3f26fe7d99fcf31df8decbf30047e5105fc6f6bf8597bf40157e7f76fcfc07f9161ff3fbcfe7ec2fcf515f8e46ff3f047e7a8dfceee5f8bd0bf22c67e3920fc5e8bf8303bf3a177e67c2fc97bdf8993ff33e2fe58fefc7fd5f864bff25f0fe3fedfc660df835dff132a7e1934fc1af9f80c3bf (by decide +kernel)
+private def unit01 : CheckedCoverage 856128 64 :=
+  packed 856128 0x129c3d29c3d29c6529c5529c3d29c3d29c6529c5529c3d29c3d29c6529c6d29c3d29c3d29c6529c0159bf (by decide +kernel)
+private def unit02 : CheckedCoverage 856192 64 :=
+  packed 856192 0x63c1063c1063c6463c08fdbf18f0418f0418f1918f016d6fc63c1063c1063c6463c6c63c1063c1063c6463c017dbf (by decide +kernel)
+private def unit03 : CheckedCoverage 856256 64 :=
+  packed 856256 0x63c1063c1063c6463c090cbf18f0418f0418f1918f01712fc63c1063c1063c6463c6c63c1063c1063c6463c018cbf (by decide +kernel)
+private def unit04 : CheckedCoverage 856320 64 :=
+  packed 856320 0x19a0019a3199ad6b5a0019a0019a3199ad6b5a0019a0019a3199ad6b5a0019a0019a3199ad6b5a (by decide +kernel)
+private def unit05 : CheckedCoverage 856384 64 :=
+  packed 856384 0x18f0018f319994a7150018f0018f319994a7150018f0018f319994a71b0018f0018f319994a71a (by decide +kernel)
+private def unit06 : CheckedCoverage 856448 64 :=
+  packed 856448 0x184001843199918f1a00184001843199918f1a00184001843199918f1b00184001843199918f1a (by decide +kernel)
+private def unit07 : CheckedCoverage 856512 64 :=
+  packed 856512 0x184001843199918f1a00184001843199918f1a00184001843199918f1b00184001843199918f1a (by decide +kernel)
+private def unit08 : CheckedCoverage 856576 64 :=
+  packed 856576 0x84190841903199084210841908419031990842108419084190319908421084190841903199084210 (by decide +kernel)
+private def unit09 : CheckedCoverage 856640 64 :=
+  packed 856640 0x4a58f4a58f319994a7154a58f4a58f319994a7154a58f4a58f319994a71b4a58f4a58f319994a710 (by decide +kernel)
+private def unit10 : CheckedCoverage 856704 64 :=
+  packed 856704 0x18d8418d843199918f1018d8418d843199918f1018d8418d843199918f1b18d8418d843199918f10 (by decide +kernel)
+private def unit11 : CheckedCoverage 856768 64 :=
+  packed 856768 0x18d8418d843199918f1018d8418d843199918f1018d8418d843199918f1b18d8418d843199918f10 (by decide +kernel)
+private def unit12 : CheckedCoverage 856832 64 :=
+  packed 856832 0x84190841903199084210841908419031990842108419084190319908421084190841903199084210 (by decide +kernel)
+private def unit13 : CheckedCoverage 856896 64 :=
+  packed 856896 0x4a58f4a58f319994a7154a58f4a58f319994a7154a58f4a58f319994a71b4a58f4a58f319994a710 (by decide +kernel)
+private def unit14 : CheckedCoverage 856960 64 :=
+  packed 856960 0x18d8418d843199918f1018d8418d843199918f1018d8418d843199918f1b18d8418d843199918f10 (by decide +kernel)
+private def unit15 : CheckedCoverage 857024 64 :=
+  packed 857024 0x18d8418d843199918f1018d8418d843199918f1018d8418d843199918f1b18d8418d843199918f10 (by decide +kernel)
+private def unit16 : CheckedCoverage 857088 64 :=
+  packed 857088 0x865c0865c0865c0865c0865c0865c0865c0865c39e5c39e5c39e5c39e5ce739ce739ce739ce739c (by decide +kernel)
+private def unit17 : CheckedCoverage 857152 64 :=
+  packed 857152 0x864f0864f08659086550864f0864f086590865539e4f39e4f39e5939e5b4a70f4a70f4a7194a71c (by decide +kernel)
+private def unit18 : CheckedCoverage 857216 64 :=
+  packed 857216 0x864408644086590865c0864408644086590865c39e4439e4439e5939e5b18f0418f0418f1918f1c (by decide +kernel)
+private def unit19 : CheckedCoverage 857280 64 :=
+  packed 857280 0x864408644086590865c0864408644086590865c39e4439e4439e5939e5b18f0418f0418f1918f1c (by decide +kernel)
+private def unit20 : CheckedCoverage 857344 64 :=
+  packed 857344 0x19a0019a3199a0865a0019a0019a3199a0865a0019a0019a3199a39e5a0019a0019a3199ad6b5a (by decide +kernel)
+private def unit21 : CheckedCoverage 857408 64 :=
+  packed 857408 0x18f0018f31999086550018f0018f31999086550018f0018f3199939e5b0018f0018f319994a71a (by decide +kernel)
+private def unit22 : CheckedCoverage 857472 64 :=
+  packed 857472 0x18400184319990865a0018400184319990865a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit23 : CheckedCoverage 857536 64 :=
+  packed 857536 0x18400184319990865a0018400184319990865a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit24 : CheckedCoverage 857600 64 :=
+  packed 857600 0x85900859031990086500859008590319900865039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit25 : CheckedCoverage 857664 64 :=
+  packed 857664 0x858f0858f31999086550858f0858f319990865539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit26 : CheckedCoverage 857728 64 :=
+  packed 857728 0x85840858431999086500858408584319990865039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit27 : CheckedCoverage 857792 64 :=
+  packed 857792 0x85840858431999086500858408584319990865039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit28 : CheckedCoverage 857856 64 :=
+  packed 857856 0x85900859031990086500859008590319900865039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit29 : CheckedCoverage 857920 64 :=
+  packed 857920 0x858f0858f31999086550858f0858f319990865539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit30 : CheckedCoverage 857984 64 :=
+  packed 857984 0x85840858431999086500858408584319990865039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit31 : CheckedCoverage 858048 64 :=
+  packed 858048 0x85840858431999086500858408584319990865039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit32 : CheckedCoverage 858112 64 :=
+  packed 858112 0xb5a56b5a56b5a56b5a56b5a56b5a56b5a56b5a5639e5639e5639e5639e56b5ad6b5ad6b5ad6b5ad6 (by decide +kernel)
+private def unit33 : CheckedCoverage 858176 64 :=
+  packed 858176 0x4a64f4a64f4a6594a6554a64f4a64f4a6594a65539e4f39e4f39e5939e5b4a70f4a70f4a7194a716 (by decide +kernel)
+private def unit34 : CheckedCoverage 858240 64 :=
+  packed 858240 0x18e4418e4418e5918e5618e4418e4418e5918e5639e4439e4439e5939e5b18f0418f0418f1918f16 (by decide +kernel)
+private def unit35 : CheckedCoverage 858304 64 :=
+  packed 858304 0x18e4418e4418e5918e5618e4418e4418e5918e5639e4439e4439e5939e5b18f0418f0418f1918f16 (by decide +kernel)
+private def unit36 : CheckedCoverage 858368 64 :=
+  packed 858368 0x19a0019a3199ad6a5a0019a0019a3199ad6a5a0019a0019a3199a39e5a0019a0019a3199ad6b5a (by decide +kernel)
+private def unit37 : CheckedCoverage 858432 64 :=
+  packed 858432 0x18f0018f319994a6550018f0018f319994a6550018f0018f3199939e5b0018f0018f319994a71a (by decide +kernel)
+private def unit38 : CheckedCoverage 858496 64 :=
+  packed 858496 0x184001843199918e5a00184001843199918e5a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit39 : CheckedCoverage 858560 64 :=
+  packed 858560 0x184001843199918e5a00184001843199918e5a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit40 : CheckedCoverage 858624 64 :=
+  packed 858624 0x841908419031990842508419084190319908425039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit41 : CheckedCoverage 858688 64 :=
+  packed 858688 0x4a58f4a58f319994a6554a58f4a58f319994a65539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit42 : CheckedCoverage 858752 64 :=
+  packed 858752 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit43 : CheckedCoverage 858816 64 :=
+  packed 858816 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit44 : CheckedCoverage 858880 64 :=
+  packed 858880 0x841908419031990842508419084190319908425039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit45 : CheckedCoverage 858944 64 :=
+  packed 858944 0x4a58f4a58f319994a6554a58f4a58f319994a65539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit46 : CheckedCoverage 859008 64 :=
+  packed 859008 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit47 : CheckedCoverage 859072 64 :=
+  packed 859072 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit48 : CheckedCoverage 859136 64 :=
+  packed 859136 0xb5a56b5a56b5a56b5a56b5a56b5a56b5a56b5a5639e5639e5639e5639e56b5ad6b5ad6b5ad6b5ad6 (by decide +kernel)
+private def unit49 : CheckedCoverage 859200 64 :=
+  packed 859200 0x4a64f4a64f4a6594a6554a64f4a64f4a6594a65539e4f39e4f39e5939e5b4a70f4a70f4a7194a716 (by decide +kernel)
+private def unit50 : CheckedCoverage 859264 64 :=
+  packed 859264 0x18e4418e4418e5918e5618e4418e4418e5918e5639e4439e4439e5939e5b18f0418f0418f1918f16 (by decide +kernel)
+private def unit51 : CheckedCoverage 859328 64 :=
+  packed 859328 0x18e4418e4418e5918e5618e4418e4418e5918e5639e4439e4439e5939e5b18f0418f0418f1918f16 (by decide +kernel)
+private def unit52 : CheckedCoverage 859392 64 :=
+  packed 859392 0x19a0019a3199ad6a5a0019a0019a3199ad6a5a0019a0019a3199a39e5a0019a0019a3199ad6b5a (by decide +kernel)
+private def unit53 : CheckedCoverage 859456 64 :=
+  packed 859456 0x18f0018f319994a6550018f0018f319994a6550018f0018f3199939e5b0018f0018f319994a71a (by decide +kernel)
+private def unit54 : CheckedCoverage 859520 64 :=
+  packed 859520 0x184001843199918e5a00184001843199918e5a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit55 : CheckedCoverage 859584 64 :=
+  packed 859584 0x184001843199918e5a00184001843199918e5a00184001843199939e5b00184001843199918f1a (by decide +kernel)
+private def unit56 : CheckedCoverage 859648 64 :=
+  packed 859648 0x841908419031990842508419084190319908425039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit57 : CheckedCoverage 859712 64 :=
+  packed 859712 0x4a58f4a58f319994a6554a58f4a58f319994a65539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit58 : CheckedCoverage 859776 64 :=
+  packed 859776 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit59 : CheckedCoverage 859840 64 :=
+  packed 859840 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit60 : CheckedCoverage 859904 64 :=
+  packed 859904 0x841908419031990842508419084190319908425039d9039d903199039e5084190841903199084210 (by decide +kernel)
+private def unit61 : CheckedCoverage 859968 64 :=
+  packed 859968 0x4a58f4a58f319994a6554a58f4a58f319994a65539d8f39d8f3199939e5b4a58f4a58f319994a710 (by decide +kernel)
+private def unit62 : CheckedCoverage 860032 64 :=
+  packed 860032 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+private def unit63 : CheckedCoverage 860096 64 :=
+  packed 860096 0x18d8418d843199918e5018d8418d843199918e5039d8439d843199939e5b18d8418d843199918f10 (by decide +kernel)
+
+def block : CheckedCoverage 856064 4096 :=
+  (join (join (join (join (join (join unit00 unit01) (join unit02 unit03)) (join (join unit04 unit05) (join unit06 unit07))) (join (join (join unit08 unit09) (join unit10 unit11)) (join (join unit12 unit13) (join unit14 unit15)))) (join (join (join (join unit16 unit17) (join unit18 unit19)) (join (join unit20 unit21) (join unit22 unit23))) (join (join (join unit24 unit25) (join unit26 unit27)) (join (join unit28 unit29) (join unit30 unit31))))) (join (join (join (join (join unit32 unit33) (join unit34 unit35)) (join (join unit36 unit37) (join unit38 unit39))) (join (join (join unit40 unit41) (join unit42 unit43)) (join (join unit44 unit45) (join unit46 unit47)))) (join (join (join (join unit48 unit49) (join unit50 unit51)) (join (join unit52 unit53) (join unit54 unit55))) (join (join (join unit56 unit57) (join unit58 unit59)) (join (join unit60 unit61) (join unit62 unit63))))))
+
+end Erdos809.Certificate.LocalGraph.Coverage.Block209
