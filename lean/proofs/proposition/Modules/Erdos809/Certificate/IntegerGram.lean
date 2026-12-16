@@ -65,6 +65,69 @@ theorem integerGramSum_symm {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
     _ = W j k * (c k : ℤ) * W i k := by
       rw [mul_comm (W i k) (c k : ℤ), ← mul_assoc]
 
+/-- Sum the columns through the diagonal of the first witness row. -/
+private def integerGramPrefix {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
+    (c : Fin n → ℕ) (i j : Fin n) : ℤ :=
+  (List.ofFn fun k : Fin (i.val + 1) =>
+    let l := k.castLE (Nat.succ_le_of_lt i.isLt)
+    W i l * (c l : ℤ) * W j l).sum
+
+private theorem integerGramPrefix_eq {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
+    (c : Fin n → ℕ) (i j : Fin n) (hzero : ∀ k, i < k → W i k = 0) :
+    integerGramPrefix W c i j = ∑ k, W i k * (c k : ℤ) * W j k := by
+  let e : Fin (i.val + 1) ↪ Fin n :=
+    ⟨Fin.castLE (Nat.succ_le_of_lt i.isLt), fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+  let f : Fin n → ℤ := fun k => W i k * (c k : ℤ) * W j k
+  calc
+    _ = ∑ k, f (e k) := by rw [integerGramPrefix, Fin.sum_ofFn] <;> rfl
+    _ = ∑ k ∈ (Finset.univ : Finset (Fin (i.val + 1))).map e, f k :=
+      (Finset.sum_map _ e f).symm
+    _ = ∑ k, f k := by
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro k _ hk
+      have hik : i < k := by
+        apply lt_of_not_ge
+        intro hki
+        apply hk
+        exact Finset.mem_map.mpr
+          ⟨⟨k.val, Nat.lt_succ_of_le (show k.val ≤ i.val from hki)⟩,
+            Finset.mem_univ _, Fin.ext rfl⟩
+      simp only [f, hzero k hik, zero_mul]
+
+/-- In the lower triangle, check symmetry of the source matrix and the
+corresponding zero above the diagonal of the witness. In the upper triangle,
+compare the source entry to the checked witness prefix. -/
+def gramPrefixRowCheck {n : ℕ} (scale : ℤ) (A W : Matrix (Fin n) (Fin n) ℤ)
+    (c : Fin n → ℕ) (i : Fin n) : Bool :=
+  (List.finRange n).all fun j =>
+    if j < i then decide (A i j = A j i) && decide (W j i = 0)
+    else decide (scale * A i j = integerGramPrefix W c i j)
+
+theorem gram_entries_of_prefix_rows {n : ℕ} (scale : ℤ)
+    (A W : Matrix (Fin n) (Fin n) ℤ) (c : Fin n → ℕ)
+    (hrows : ∀ i, gramPrefixRowCheck scale A W c i = true) :
+    ∀ i j, scale * A i j = ∑ k, W i k * (c k : ℤ) * W j k := by
+  have checked (i j : Fin n) :
+      (if j < i then decide (A i j = A j i) && decide (W j i = 0)
+        else decide (scale * A i j = integerGramPrefix W c i j)) = true :=
+    List.all_eq_true.mp (hrows i) j (by simp)
+  have hzero (i k : Fin n) (hik : i < k) : W i k = 0 := by
+    have h := checked k i
+    simp only [if_pos hik, Bool.and_eq_true, decide_eq_true_eq] at h
+    exact h.2
+  refine scaled_entries_of_symmetric_rows scale A
+    (fun i j => ∑ k, W i k * (c k : ℤ) * W j k) (integerGramSum_symm W c) ?_
+  intro i
+  unfold scaledSymmetricRowCheck
+  apply List.all_eq_true.mpr
+  intro j _
+  have h := checked i j
+  by_cases hji : j < i
+  · simp only [if_pos hji, Bool.and_eq_true] at h
+    simpa only [if_pos hji] using h.1
+  · rw [if_neg hji, ← integerGramPrefix_eq W c i j (hzero i)]
+    simpa only [if_neg hji] using h
+
 theorem integerGramEntry_symm {n : ℕ} (W : Matrix (Fin n) (Fin n) ℤ)
     (c : Fin n → ℕ) (i j : Fin n) :
     integerGramEntry W c i j = integerGramEntry W c j i := by

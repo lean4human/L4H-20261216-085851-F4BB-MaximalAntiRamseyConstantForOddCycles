@@ -106,15 +106,13 @@ noncomputable def basisRows : Fin 30 → List (Fin 30 × ℤ) := ![
   [(28, 1)],
   [(29, 1)]]
 
-theorem basis_sparse : ∀ i k, sparseBasisEntry (basisRows i) k = basis i k := by
-  exact of_decide_eq_true (inst := @Nat.decidableForallFin _ _ (fun i =>
-    (inferInstance : Decidable (∀ k, sparseBasisEntry (basisRows i) k = basis i k))))
-    (by decide +kernel)
-
+/-- Certify the unit basis and compare every entry at its recorded scale. -/
 noncomputable def basisRowCheck (i : Fin 30) : Bool :=
-  (List.finRange 30).all fun j =>
-    decide ((Block12.scale : ℤ) * Qnumerator i j =
-      (Coefficients.scale : ℤ) * sparseBilinear Block12.A (basisRows i) (basisRows j))
+  decide (basisRows i = [(i, 1)]) &&
+    (List.finRange 30).all fun j =>
+      decide (basis i j = (1 : Matrix (Fin 30) (Fin 30) ℤ) i j) &&
+      decide ((Block12.scale : ℤ) * Qnumerator i j =
+        (Coefficients.scale : ℤ) * Block12.A i j)
 
 theorem basis_row_00 : basisRowCheck 0 = true := by decide +kernel
 
@@ -210,13 +208,31 @@ theorem basis_rows_checked : ∀ i, basisRowCheck i = true := by
   · exact basis_row_28
   · exact basis_row_29
 
+private theorem checked_basis_row (i : Fin 30) :
+    basisRows i = [(i, 1)] ∧
+      ∀ j, basis i j = (1 : Matrix (Fin 30) (Fin 30) ℤ) i j ∧
+        (Block12.scale : ℤ) * Qnumerator i j =
+          (Coefficients.scale : ℤ) * Block12.A i j := by
+  have h := basis_rows_checked i
+  simp only [basisRowCheck, Bool.and_eq_true, decide_eq_true_eq] at h
+  refine ⟨h.1, fun j => ?_⟩
+  have hj := List.all_eq_true.mp h.2 j (by simp)
+  simpa only [Bool.and_eq_true, decide_eq_true_eq] using hj
+
+theorem basis_sparse : ∀ i k, sparseBasisEntry (basisRows i) k = basis i k := by
+  intro i k
+  rw [(checked_basis_row i).1, ((checked_basis_row i).2 k).1]
+  simp [sparseBasisEntry, Matrix.one_apply]
+
 theorem basis_entries : ∀ i j, (Block12.scale : ℤ) * Qnumerator i j =
     (Coefficients.scale : ℤ) * ∑ k, ∑ l, basis i k * Block12.A k l * basis j l := by
   intro i j
   have hs := sparseBasis_bilinear Block12.A (basisRows i) (basisRows j)
   simp only [basis_sparse] at hs
+  simp only [(checked_basis_row i).1, (checked_basis_row j).1, sparseBilinear,
+    List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero, one_mul, mul_one] at hs
   rw [hs]
-  exact of_decide_eq_true (List.all_eq_true.mp (basis_rows_checked i) j (by simp))
+  exact ((checked_basis_row i).2 j).2
 
 noncomputable def Qrat : Matrix (Fin 30) (Fin 30) ℚ :=
   fun i j => (Qnumerator i j : ℚ) / Coefficients.scale

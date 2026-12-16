@@ -100,7 +100,7 @@ theorem factor_positive : 0 < factor := by decide +kernel
 theorem diagonal_positive : ∀ i, 0 < c i := by decide +kernel
 
 noncomputable def rowCheck (i : Fin 23) : Bool :=
-  scaledSymmetricRowCheck (factor : ℤ) A (integerGramEntry W c) i
+  gramPrefixRowCheck (factor : ℤ) A W c i
 
 theorem entry_00 : rowCheck 0 = true := by decide +kernel
 
@@ -176,10 +176,8 @@ theorem all_rows_checked : ∀ i, rowCheck i = true := by
   · exact entry_22
 
 theorem gram_entries : ∀ i j,
-    (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k := by
-  intro i j
-  exact (scaled_entries_of_symmetric_rows (factor : ℤ) A (integerGramEntry W c)
-    (integerGramEntry_symm W c) all_rows_checked i j).trans (integerGramEntry_eq W c i j)
+    (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k :=
+  gram_entries_of_prefix_rows (factor : ℤ) A W c all_rows_checked
 
 noncomputable def R : Matrix (Fin 23) (Fin 23) ℚ := fun i j => (A i j : ℚ) / scale
 

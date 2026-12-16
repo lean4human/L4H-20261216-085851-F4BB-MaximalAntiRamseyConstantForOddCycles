@@ -121,8 +121,7 @@ theorem factor_positive : 0 < factor := by decide +kernel
 theorem diagonal_positive : ∀ i, 0 < c i := by decide +kernel
 
 noncomputable def rowCheck (i : Fin 30) : Bool :=
-  (List.finRange 30).all fun j =>
-    decide ((factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k)
+  gramPrefixRowCheck (factor : ℤ) A W c i
 
 theorem entry_00 : rowCheck 0 = true := by decide +kernel
 
@@ -219,10 +218,8 @@ theorem all_rows_checked : ∀ i, rowCheck i = true := by
   · exact entry_29
 
 theorem gram_entries : ∀ i j,
-    (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k := by
-  intro i j
-  have h := List.all_eq_true.mp (all_rows_checked i) j (by simp)
-  exact of_decide_eq_true h
+    (factor : ℤ) * A i j = ∑ k, W i k * (c k : ℤ) * W j k :=
+  gram_entries_of_prefix_rows (factor : ℤ) A W c all_rows_checked
 
 noncomputable def R : Matrix (Fin 30) (Fin 30) ℚ := fun i j => (A i j : ℚ) / scale
 
