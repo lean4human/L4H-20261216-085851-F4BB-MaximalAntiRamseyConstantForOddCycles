@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-085851-F4BB-MaximalAntiRamseyConstantForOddCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "91949e9c81345bebe69cff1f363f05c4285e796d01c4db48b8cabbb39d6789f6",
+      "source": {
+        "revision": "6b6047d367359a8ca7eefc30bcd675769509f98e",
+        "path": "README.md",
+        "sha256": "26464b15242bf781e7e7323a622c19ce33e42ce520c725fdbcc5211342906a73",
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. L. Graham",
+          "V. T. Sós"
+        ],
+        "locator": "BEGS89, Section 5, printed p. 270 (PDF p. 8), threshold sentence in the first paragraph after the proof of Theorem 5.1. See pp. 263–264 for the minimum-color definition.",
+        "prior_credit": "Burr, Erdős, Graham and Sós posed the threshold conjecture and proved a quadratic lower bound. Matija Bucić, Kaizhe Chen and Jie Ma established the asymptotic for every fixed odd length at least nine. Asad Shahab proved the seven-cycle case and combined it with the longer-cycle theorem in Corollary 1.2. Shahab’s pinned Lean bridge gives the complete positive threshold statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed odd integer $\\ell\\ge 7$, is it true that\n$$\n\\chi_S\\left(n,\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor+1,C_\\ell\\right)\n=(1+o(1))\\,\\frac{n^2}{8}\n\\qquad\\text{as }n\\to\\infty?\n$$\nThe term $o(1)$ may depend on $\\ell$.",
+          "title": "The Burr–Erdős–Graham–Sós maximal anti-Ramsey conjecture for odd cycles",
+          "value": "Records the sharp leading constant at the first edge above the Turán threshold for every fixed odd cycle of length at least seven. A single Lean target covers the seven-cycle proof and the longer-cycle theorem."
+        },
+        "zh": {
+          "statement": "对每个固定的奇整数 $\\ell\\ge 7$，当 $n\\to\\infty$ 时，是否有\n$$\n\\chi_S\\left(n,\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor+1,C_\\ell\\right)\n=(1+o(1))\\,\\frac{n^2}{8}\\,?\n$$\n误差项 $o(1)$ 可以依赖于 $\\ell$。",
+          "title": "Burr–Erdős–Graham–Sós 奇圈极大反 Ramsey 猜想",
+          "value": "固定每个长度至少为七的奇圈在超过 Turán 门槛一条边时的最优首项常数。一个 Lean 命题覆盖七圈证明和更长奇圈的定理。"
+        }
+      }
+    }
+  }
 }
